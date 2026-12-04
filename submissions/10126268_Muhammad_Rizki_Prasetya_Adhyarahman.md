@@ -17,20 +17,16 @@
 | **P2** | Webhook Triggers & Data Transformation | [P2_MuhammadRizkiPrasetyaAdhyarahman.json](https://github.com/mykito09/GDGoC-n8n-StudyJam/blob/main/P2_MuhammadRizkiPrasetyaAdhyarahman.json) | [P2_MuhammadRizkiPrasetyaAdhyarahman_CanvasWorkflow.png](https://github.com/mykito09/GDGoC-n8n-StudyJam/blob/main/P2_MuhammadRizkiPrasetyaAdhyarahman_CanvasWorkflow.png) | Selesai |
 | **P3** | Advanced API Integration & Error Handling | [P3_MuhammadRizkiPrasetyaAdhyarahman.json](https://github.com/mykito09/GDGoC-n8n-StudyJam/blob/main/P3_MuhammadRizkiPrasetyaAdhyarahman.json) | [P3_MuhammadRizkiPrasetyaAdhyarahman_Workflow.png](https://github.com/mykito09/GDGoC-n8n-StudyJam/blob/main/P3_MuhammadRizkiPrasetyaAdhyarahman_Workflow.png) | Selesai |
 | **P4** | AI Agent & LLM Chain Automation di n8n | [P4_10126268_MuhammadRizkiPrasetyaAdhyarahman.json](https://github.com/mykito09/GDGoC-n8n-StudyJam/blob/main/P4_10126268_MuhammadRizkiPrasetyaAdhyarahman.json) | [P4_10126268_MuhammadRizkiPrasetyaAdhyarahman_Workflow.png](https://github.com/mykito09/GDGoC-n8n-StudyJam/blob/main/P4_10126268_MuhammadRizkiPrasetyaAdhyarahman_Workflow.png) | Selesai |
-| **P5** | Capstone Final Project: Smart Autonomous AI | - | - | Selesai |
+| **P5** | Capstone Final Project: Smart Autonomous AI | [P5_MuhammadRizkiPrasetyaAdhyarahman.json(https://github.com/mykito09/GDGoC-n8n-StudyJam/blob/main/P5_MuhammadRizkiPrasetyaAdhyarahman.json) | [P5_MuhammadRizkiPrasetyaAdhyarahman_Workflow.png(https://github.com/mykito09/GDGoC-n8n-StudyJam/blob/main/P5_MuhammadRizkiPrasetyaAdhyarahman_Workflow.png) | Selesai |
 
 ---
 
 ## 💡 Ringkasan & Solusi Otomasi (Workflow Highlights)
-
-Tujuan Workflow: Mengotomatiskan balasan komentar publik dan layanan Customer Service (CS) via DM Slack untuk kedai kopi Kopi Ruang Temu, lengkap dengan klasifikasi sentimen, pemberian voucher, penghapusan spam, pencatatan tiket keluhan, pengecekan menu/pesanan/reservasi ke Google Sheets, serta penyaringan pesan bot agar tidak memicu loop.
-
-Node Kunci yang Digunakan: Input User (Slack Trigger), If, Get Info User, Formater Input, Switch, AI Agent & AI Agent1 (Google Gemini + Memory + Google Sheets Tools + Structured Output Parser), Switch2, Kode Voucher, Klarifikasi Negatif, Append row in sheet, Delete Chat, Output Komentar, dan Output CS.
-
-Logika Alur Kerja: Pesan masuk di Slack difilter lewat If, diambil profilnya (Get Info User & Formater Input), lalu dipisah oleh Switch ke jalur DM CS (AI Agent1 → Output CS) atau channel komentar (AI Agent → Switch2 untuk memproses balasan POSITIF + voucher TEMU-xxx, NETRAL, NEGATIF + tiket/DM/voucher MAAF-xxx, atau hapus SPAM via Delete Chat).
+- **Tujuan Workflow**: Mengotomatiskan bantuan penyusunan jadwal prioritas, pemecahan tugas menjadi langkah kecil, serta perangkuman catatan harian melalui Direct Message (DM) Slack. Otomasi ini mencegah loop pesan bot, menjaga konteks percakapan per pengguna, serta menyajikan rencana kerja yang ringkas dan personal secara langsung di Slack.
+- **Node Kunci yang Digunakan**:Slack Trigger (Input User), If (Anti-Loop Filter), Slack (Get Info User), Switch (Switch Mode), Edit Fields / Set (Set Mode Jadwal, Set Mode Tugas, Set Mode Umum, Format Balasan), AI Agent (AI Agent Jadwal) dengan Google Gemini Chat Model dan Simple Memory, serta Slack (Balas DM Slack).
+- **Logika Alur Kerja**: Pesan masuk dari Slack DM (Input User) terlebih dahulu disaring oleh Anti-Loop Filter untuk memastikan pesan berasal dari pengguna asli pada kanal DM (channel_type === 'im') dan bukan dari bot atau subtype pesan sistem. Data profil pengguna kemudian diambil melalui Get Info User, lalu Switch Mode memetakan isi pesan ke Set Mode Jadwal (JADWAL_PRIORITAS), Set Mode Tugas (PECAH_TUGAS), atau Set Mode Umum (RINGKAS_UMUM). AI Agent Jadwal memproses perintah sesuai mode terpilih dengan dukungan riwayat obrolan di Simple Memory per ID pengguna, merapikan hasilnya melalui Format Balasan, dan mengirimkannya kembali ke DM pengguna lewat Balas DM Slack.
 
 ---
 
 ## 🌟 Refleksi & Kesan Belajar
-Untuk Patch-4, masihmenemukan kesulitan mengenai n8n.
-Karena terhalang oleh UTS.
+Untuk patch 5 masih ide murahan, harus lebih berkembang.
